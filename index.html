@@ -17,7 +17,7 @@
           return (...args) => {
             const [resource, config] = args;
             if (resource && typeof resource === 'string' && resource.includes('api')) {
-                const url = new 网站(resource, location.origin);
+                const url = new URL(resource, location.origin);
                 url.searchParams.append('_t', Date.now());
                 args[0] = url.toString();
               }
@@ -95,7 +95,7 @@
             </div>
             
             <nav class="navigation" aria-label="主导航">
-                <a href="https://" class="nav-item" rel="noopener" target="_blank">博客</a>
+                <a href="http://ipv4.nanxi.tech:90/" class="nav-item" rel="noopener" target="_blank">博客</a>
                 <a href="#navigation" class="nav-item">导航</a>
                 <a href="#guestbook" class="nav-item">留言</a>
                 <a href="#friends" class="nav-item">友链</a>
@@ -437,17 +437,8 @@
         </div>
     </footer>
 
-    <!-- 主脚本延迟加载 
-    <script src="assets/js/main.js" defer></script> -->
-
-    <script src="https://img.nanxi.tech/file/1755346694876_cdn_main.js" defer></script>
-    <script>
-        if (typeof window.YourMainFunctionOrVar === 'undefined') {
-              var script = document.createElement('script');
-              script.src = '/assets/js/main.js';
-             document.body.appendChild(script);
-          }
-    </script>
+    <!-- 主脚本延迟加载 -->
+    <script src="assets/js/main.js" defer></script> 
 
     
     <!-- 结构化数据 -->
@@ -459,7 +450,7 @@
       "url": "https://nanxi.tech",
       "image": "/assets/img/logo.png",
       "sameAs": [
-        "https://github.com/babynanxi",
+        "https://github.com/babynanxi"
       ],
       "jobTitle": "开发者",
       "knowsAbout": ["Web开发", "前端技术", "JavaScript", "React", "Node.js", "Python"]

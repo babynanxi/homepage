@@ -5,7 +5,7 @@
  *
  * 环境变量：
  *   TG_BOT_TOKEN
- *   TG_CHAT_ID
+ *   TG_CHAT_ID 
  *   FEISHU_WEBHOOK
  */
 function corsResponse(body, status = 200) {

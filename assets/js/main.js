@@ -5,18 +5,36 @@ const CONFIG = {
         : 'https://api.imlazy.ink/img', // 手机端用 img-phone
     BING_FALLBACK_URL: 'https://img.nanxi.tech/file/1755239756606_o8AiA01CiKLiAPierbIAquAD2pgf3l9OABJEcB_tplv-dy-aweme-images_q75.webp', // 备用壁纸API
     HITOKOTO_API: 'https://v1.hitokoto.cn/', // hitokoto一言API
-    FRIEND_LINK_API: 'https://home-push-friend-link.952780.xyz/' // 友链推送API地址
+    FRIEND_LINK_API: 'http://10.0.0.107/link.php' // 友链推送API地址
 };
 
-// 清理旧的服务工作者
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(registrations => {
-        for (let registration of registrations) {
-            registration.unregister();
-            console.log('已注销服务工作者:', registration);
-        }
-    });
-}
+// 清理旧的服务工作者（仅在安全上下文或 localhost 才执行，避免 file:// 导致的 SecurityError）
+(function unregisterServiceWorkersSafely() {
+    if (!('serviceWorker' in navigator)) return;
+
+    var isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isSecure) {
+        console.warn('[main.js] 跳过在非安全上下文注销 serviceWorker：', location.protocol);
+        return;
+    }
+
+    try {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+            for (let registration of registrations) {
+                registration.unregister().then(() => {
+                    console.log('已注销服务工作者:', registration);
+                }).catch(err => {
+                    console.warn('注销 serviceWorker 失败：', err);
+                });
+            }
+        }).catch(err => {
+            console.warn('获取 serviceWorker 注册信息失败：', err);
+        });
+    } catch (e) {
+        // 某些环境访问可能直接抛出，静默处理并记录
+        console.warn('[main.js] 访问 navigator.serviceWorker 时发生异常：', e);
+    }
+})();
 
 // 性能优化：使用防抖函数
 function debounce(func, delay = 300) {
@@ -329,28 +347,59 @@ document.addEventListener('click', function(e) {
 
 // 预加载音效
 const soundBlank = new Audio('/assets/sounds/click-blank.wav');
-const soundBtn = new Audio('/assets/sounds/click-btn.wav');
-const soundBack = new Audio('/assets/sounds/click-back.wav');
+soundBlank.preload = 'auto';
+soundBlank.volume = 0.6;
 
+const soundBtn = new Audio('/assets/sounds/click-btn.wav');
+soundBtn.preload = 'auto';
+soundBtn.volume = 0.7;
+
+const soundBack = new Audio('/assets/sounds/click-back.wav');
+soundBack.preload = 'auto';
+soundBack.volume = 0.6;
+
+// 安全播放音效：处理未交互被拒绝、重复播放、传入非音频对象等情况
 function playSound(audio) {
-  audio.pause();
-  audio.currentTime = 0;
-  audio.play();
+    try {
+        if (!audio) return;
+        // 仅接受 HTMLMediaElement（Audio/Video）
+        if (!(audio instanceof HTMLMediaElement)) return;
+
+        // 确保从头开始播放（支持重复点击）
+        try {
+            audio.pause();
+            audio.currentTime = 0;
+        } catch (e) {
+            // 某些环境对 currentTime 设置可能有限制，忽略错误
+        }
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.catch(err => {
+                // 常见原因：自动播放策略阻止（NotAllowedError）等，静默处理以避免抛出
+                console.debug('[playSound] play() rejected:', err && err.message);
+            });
+        }
+    } catch (err) {
+        console.warn('[playSound] unexpected error:', err);
+    }
 }
 
-document.addEventListener('click', function(e) {
-  // 返回键
-  if (e.target.closest('.back-btn')) {
-    playSound(soundBack);
-    return;
-  }
-  // 按钮、导航
-  if (e.target.closest('a, button, .nav-item')) {
-    playSound(soundBtn);
-    return;
-  }
-  // 空白处
-  playSound(soundBlank);
+// 示例：统一点击使用空音效或根据 data-sound 属性播放对应音效（保留原有逻辑可替换）
+document.addEventListener('click', function (e) {
+    try {
+        const el = e.target;
+        const type = el && el.closest ? (el.closest('[data-sound]') && el.closest('[data-sound]').getAttribute('data-sound')) : null;
+        if (type === 'btn') {
+            playSound(soundBtn);
+        } else if (type === 'back') {
+            playSound(soundBack);
+        } else {
+            playSound(soundBlank);
+        }
+    } catch (e) {
+        // 避免影响页面其他逻辑
+    }
 });
 
 // 主题切换
