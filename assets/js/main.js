@@ -5,7 +5,7 @@ const CONFIG = {
         : 'https://api.imlazy.ink/img', // 手机端用 img-phone
     BING_FALLBACK_URL: 'https://img.nanxi.tech/file/1755239756606_o8AiA01CiKLiAPierbIAquAD2pgf3l9OABJEcB_tplv-dy-aweme-images_q75.webp', // 备用壁纸API
     HITOKOTO_API: 'https://v1.hitokoto.cn/', // hitokoto一言API
-    FRIEND_LINK_API: 'http://10.0.0.107/link.php' // 友链推送API地址
+    FRIEND_LINK_API: 'https://api1.nanxi.tech' // 友链推送API地址
 };
 
 // 清理旧的服务工作者（仅在安全上下文或 localhost 才执行，避免 file:// 导致的 SecurityError）
