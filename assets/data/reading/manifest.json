@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-16T17:16:49+0800",
+  "baseUrl": "https://nanxi.tech",
+  "originPage": "https://yuedu.miaogongzi.net/gx.html",
+  "originSubscription": "http://yuedu.miaogongzi.net/shuyuan/miaogongziDY.json",
+  "sources": [
+    {
+      "slug": "01-nyasama-repo",
+      "name": "源仓库书源",
+      "note": "2025-11-25 · 463 个",
+      "count": 463,
+      "bytes": 4343694,
+      "sha256": "ecd82745ef76b6a9b4183191fb1c35a5eae707949a537db823ef36968c17075e",
+      "origin": "https://shuyuan.nyasama.cc/cdn/5f626361539d546e6fa3a02b24598284.json",
+      "local": "assets/data/reading/sources/01-nyasama-repo.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/01-nyasama-repo.json"
+    },
+    {
+      "slug": "02-xiu2",
+      "name": "XIU2 精品书源",
+      "note": "2026-08 更新",
+      "count": 22,
+      "bytes": 163824,
+      "sha256": "00644eda44f0fcabcfc015a024480376638d5e7a381a2010aeedfca5aa797845",
+      "origin": "https://gh.ns114.cc/github.com/XIU2/Yuedu/raw/refs/heads/master/shuyuan",
+      "local": "assets/data/reading/sources/02-xiu2.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/02-xiu2.json"
+    },
+    {
+      "slug": "03-yicheng",
+      "name": "一程的书源合集",
+      "note": "2025-07-01 · 81 个",
+      "count": 65,
+      "bytes": 403042,
+      "sha256": "3344d60c71cd58d1f3a59a14ac464242754dc5ecbd07456d6ac368c5ba472ce0",
+      "origin": "https://cdn.mgz.la/shuyuan/250701%E6%9C%80%E5%90%8E%E4%B8%80%E7%89%88%E4%B8%80%E7%A8%8B.json",
+      "local": "assets/data/reading/sources/03-yicheng.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/03-yicheng.json"
+    },
+    {
+      "slug": "04-manhua-xiaohan",
+      "name": "漫画源 · 小寒",
+      "note": "2024-12-19 更新",
+      "count": 20,
+      "bytes": 960101,
+      "sha256": "7665c9b3ec4eb1c03d273f41f18fda69f0070a19d893b76b7ac21119f9d1cb73",
+      "origin": "https://shuyuan.nyasama.cc/shuyuan/c5dccfb4fea13577819b10e0a3a810ea.json",
+      "local": "assets/data/reading/sources/04-manhua-xiaohan.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/04-manhua-xiaohan.json"
+    },
+    {
+      "slug": "05-mingyue",
+      "name": "明月照大江书源合集",
+      "note": "2025-01-01 更新",
+      "count": 424,
+      "bytes": 2455074,
+      "sha256": "260448dd84b6846e9c9f3913ece6b26640f5e555aa1d0aedd805f553d656709a",
+      "origin": "https://sy.nyasama.cc/shuyuan/469b68b8c8e7344eb38664d2fb1bdd17.json",
+      "local": "assets/data/reading/sources/05-mingyue.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/05-mingyue.json"
+    },
+    {
+      "slug": "06-wending",
+      "name": "稳定书源合集",
+      "note": "2026-08 更新",
+      "count": 13,
+      "bytes": 12818,
+      "sha256": "754466710bfcd571213c8eb723218e9a19c7e21d6b0b5c054fac41021ef88cb1",
+      "origin": "https://shuyuan-api.yiove.com/import/book-source-collection/eaedccd4-1252-4962-a565-c7a342f95f90",
+      "local": "assets/data/reading/sources/06-wending.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/06-wending.json"
+    },
+    {
+      "slug": "07-nanfeng",
+      "name": "楠枫书源合集",
+      "note": "2025-07 更新",
+      "count": 10,
+      "bytes": 215996,
+      "sha256": "8d0298bf8d04de9c8c3c06a27d8cca114d6f74de8c72bf7c3f25591887cf6721",
+      "origin": "https://shuyuan.nyasama.cc/shuyuan/f5b15e9641d164937061974cfefb675c.json",
+      "local": "assets/data/reading/sources/07-nanfeng.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/07-nanfeng.json"
+    },
+    {
+      "slug": "08-guaner",
+      "name": "关耳女频",
+      "note": "2025-02-03 · 86 个",
+      "count": 86,
+      "bytes": 729479,
+      "sha256": "10537479695e9168c63ad3225463124c47bb3730525f6142d9c1ff4ad0139627",
+      "origin": "https://cdn.mgz.la/shuyuan/guaner25.02.03.txt",
+      "local": "assets/data/reading/sources/08-guaner.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/08-guaner.json"
+    },
+    {
+      "slug": "09-pobing",
+      "name": "破冰书源",
+      "note": "9 月更新 · 128 个",
+      "count": 91,
+      "bytes": 508616,
+      "sha256": "5f4fa106158ba51c4a1817d53060fa094e9b1c978045bd8844ec50e49ada75ab",
+      "origin": "https://legado.miaogongzi.org/%E9%98%85%E8%AF%BB%E4%B9%A6%E6%BA%90/sy.json",
+      "local": "assets/data/reading/sources/09-pobing.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/09-pobing.json"
+    },
+    {
+      "slug": "10-huangfanfan",
+      "name": "黄凡凡书源",
+      "note": "9 月更新 · 68 个",
+      "count": 68,
+      "bytes": 1248984,
+      "sha256": "e53ece097122cecb051e6d8e25eba8af05a1671a0bb18f34b688a13508e21c95",
+      "origin": "https://legado.miaogongzi.org/%E9%98%85%E8%AF%BB%E4%B9%A6%E6%BA%90/hff.json",
+      "local": "assets/data/reading/sources/10-huangfanfan.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/10-huangfanfan.json"
+    },
+    {
+      "slug": "11-bushixuanqi",
+      "name": "不世玄奇搜索引擎书源",
+      "note": "通用 · 有更新",
+      "count": 6,
+      "bytes": 295892,
+      "sha256": "fe97cefe0ea75994b597c8cff3ab9e8a6fbf2ef47be791769e8d83f3802e36c9",
+      "origin": "https://cdn.miaogongzi.cc/shuyuan/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E9%80%9A%E7%94%A8.json",
+      "local": "assets/data/reading/sources/11-bushixuanqi.json",
+      "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/sources/11-bushixuanqi.json"
+    }
+  ],
+  "merged": {
+    "file": "assets/data/reading/all-in-one.json",
+    "count": 1076,
+    "bytes": 8701848,
+    "importUrl": "yuedu://booksource/importonline?src=https://nanxi.tech/assets/data/reading/all-in-one.json"
+  },
+  "subscription": {
+    "file": "assets/data/reading/subscription.json",
+    "importUrl": "yuedu://rsssource/importonline?src=https://nanxi.tech/assets/data/reading/subscription.json",
+    "feed": "https://nanxi.tech/assets/data/reading/feed.html"
+  }
+}

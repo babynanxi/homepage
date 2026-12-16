@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NanXi 的阅读书源备份：喵公子书源与订阅源的本地镜像，原站失效也能继续导入。">
+    <meta name="theme-color" content="#121212">
+    <meta name="robots" content="index, follow">
+    <title>阅读 · 书源备份 | NanXi</title>
+    <link rel="canonical" href="https://nanxi.tech/reading.html">
+
+    <link rel="shortcut icon" href="assets/img/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/img/nanxi.png">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216u">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"
+          media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <link rel="preload" href="/assets/fonts/zihun-shuiyun-sub.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+</head>
+<body class="reading-page">
+<main class="rd-wrap" id="main-content">
+    <a class="rd-back" href="index.html#navigation"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>返回主页</span></a>
+
+    <div class="rd-head">
+        <h1 class="rd-title">阅读 · 书源备份</h1>
+        <p class="rd-sub">这里的书源和订阅都存了一份在本站，原作者站点的链接哪天打不开了，也能从这边继续导入。</p>
+    </div>
+
+    <section class="rd-card" aria-labelledby="rd-sub-title">
+        <h2 id="rd-sub-title"><i class="fas fa-rss" aria-hidden="true"></i> 订阅源</h2>
+        <p class="rd-note">在「阅读」App 里打开 <strong>订阅 → 添加订阅</strong>，粘贴地址即可。左栏是喵公子的原版，右栏是本站镜像；原版失效时用右栏。</p>
+        <div class="rd-pair">
+            <div class="rd-src">
+                <span class="rd-src-label origin">原版</span>
+                <a class="rd-src-url" href="http://yuedu.miaogongzi.net/shuyuan/miaogongziDY.json" target="_blank" rel="noopener"
+                   title="http://yuedu.miaogongzi.net/shuyuan/miaogongziDY.json">yuedu.miaogongzi.net/shuyuan/miaogongziDY.json</a>
+                <a class="rd-btn sm" href="yuedu://rsssource/importonline?src=http://yuedu.miaogongzi.net/shuyuan/miaogongziDY.json">订阅</a>
+            </div>
+            <div class="rd-src">
+                <span class="rd-src-label backup">备份</span>
+                <a class="rd-src-url" id="rd-sub-url" href="assets/data/reading/subscription.json">…/assets/data/reading/subscription.json</a>
+                <a class="rd-btn sm primary" id="rd-sub-import" href="assets/data/reading/subscription.json">订阅</a>
+            </div>
+        </div>
+        <p class="rd-tip">原版订阅指向喵公子的书源汇总页，列表里都是他站上的链接；本站备份指向自己的镜像页，每条都换成下面那批本地 JSON。</p>
+    </section>
+
+    <section class="rd-card" aria-labelledby="rd-app-title">
+        <h2 id="rd-app-title"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> 阅读 App</h2>
+        <p class="rd-note">书源要装进「阅读」（Legado）才能用。下载页来自喵公子的分发域名。</p>
+        <div class="rd-actions">
+            <a class="rd-btn primary" href="https://cdn.mgz.la/app/" target="_blank" rel="noopener">
+                <i class="fas fa-download" aria-hidden="true"></i> 下载阅读 App
+            </a>
+            <a class="rd-btn primary" href="https://img.nanxi.tech/file/1796990274780_yd.apk" target="_blank" rel="noopener">
+                <i class="fas fa-download" aria-hidden="true"></i> 下载阅读 App [备用]
+            </a>
+        </div>
+    </section>
+
+    <section class="rd-card" aria-labelledby="rd-src-title">
+        <h2 id="rd-src-title"><i class="fas fa-book" aria-hidden="true"></i> 书源备份 <span class="rd-tag" id="rd-count">加载中</span></h2>
+        <p class="rd-note">汇总页上的全部书源合集，逐份存在本站 <code>assets/data/reading/sources/</code>。每份都给出原版与备份两栏：原版能打开就用原版，打不开直接用备份导入，内容与原版一致。</p>
+        <div class="rd-list" id="rd-list">
+            <noscript><p class="rd-note">列表需要启用 JavaScript 才能显示，也可以直接浏览 <code>assets/data/reading/sources/</code> 目录。</p></noscript>
+        </div>
+    </section>
+
+    <p class="rd-foot" id="rd-foot">
+        书源版权归各自作者所有，本站只做可用性备份。<br>
+        更新：<code>python tools/build-reading.py</code>
+    </p>
+</main>
+
+<script src="assets/js/reading.js?v=20261216f" defer></script>
+</body>
+</html>

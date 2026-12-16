@@ -1,6 +1,6 @@
 # homepage
 
-一个简洁美观、响应式的多功能个人主页模板，适合开发者、极客、博主展示自我、作品、友链、导航等内容。
+一个简洁美观、响应式的多功能个人主页模板，适合开发者、极客、博主展示自我、作品、导航等内容。
 
 copy of [Deer](https://github.com/deerwan) 
 ---
@@ -8,9 +8,8 @@ copy of [Deer](https://github.com/deerwan)
 ## ✨ 特性
 
 - 个人简介、技能、兴趣展示
-- 博客、导航、留言、友链等多区块
+- 博客、导航、留言等多区块
 - 自定义常用导航
-- 友链申请自动推送（支持 Telegram/飞书）
 - GitHub Discussions/Issues 留言板
 - 网易云音乐播放器
 - 响应式设计，适配 PC & 移动端
@@ -35,13 +34,17 @@ copy of [Deer](https://github.com/deerwan)
 homepage/
 ├── assets/         # 静态资源
 │   ├── css/        # 样式
-│   ├── fonts/      # 字体
+│   ├── data/       # 数据文件（书源备份，见 assets/data/reading/README.md）
+│   ├── fonts/      # 字体（子集 + 完整兜底）
 │   ├── img/        # 图片
 │   ├── js/         # 脚本
 │   └── sounds/     # 音效
+├── tools/          # 维护脚本（build-reading.py 抓取并本地化阅读书源）
+├── deploy/         # 部署用的 nginx 参考配置与说明
+├── docs/           # 使用文档
 ├── index.html      # 主页入口
+├── reading.html    # 阅读书源备份页
 ├── manifest.json   # PWA 配置
-├── push_friend_link.js # 友链推送脚本
 ├── web.config      # 部署配置
 ├── CNAME           # 自定义域名
 ├── LICENSE         # 许可证
@@ -52,9 +55,10 @@ homepage/
 
 ## ⚙️ 配置说明
 
-- **友链推送**：如需自动推送到 Telegram/飞书，配置 `push_friend_link.js` 并在 Cloudflare Worker 设置环境变量。
-- **API 配置**：在 `main.js` 填写壁纸、一言、友链等 API 地址。
+- **API 配置**：在 `main.js` 填写壁纸、一言等 API 地址。
 - **留言板**：用 [Giscus](https://giscus.app/zh-CN) 配置 GitHub Discussions 留言。
+- **书源备份**：`python tools/build-reading.py` 重新抓取；换域名部署时带上新地址，订阅里的绝对链接会一起更新。
+- **改样式或脚本后**：同步改 `index.html` 里 `style.css?v=` / `main.js?v=` 的版本号，否则浏览器和 CDN 会继续用旧文件。
 
 ---
 

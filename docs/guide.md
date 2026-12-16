@@ -7,4 +7,4 @@
 ## 自定义内容
 
 - 编辑 `index.html`、`assets/js/main.js` 等文件
-- 配置友链推送、API、留言板等 
+- 配置 API、留言板等 

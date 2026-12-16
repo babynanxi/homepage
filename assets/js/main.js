@@ -1,12 +1,15 @@
 // 配置信息，统一管理所有API和服务端地址
-const CONFIG = {
-    BING_WALLPAPER_URL: window.innerWidth <= 600 
-        ? 'https://api.imlazy.ink/img-phone' 
+// 需要换部署环境（例如 CDN 版）时，在 main.js 之前写一行
+//   <script>window.SITE_CONFIG = {// 即可覆盖，不必再维护第二份脚本。
+const DEFAULT_CONFIG = {
+    BING_WALLPAPER_URL: window.innerWidth <= 600
+        ? 'https://api.imlazy.ink/img-phone'
         : 'https://api.imlazy.ink/img', // 手机端用 img-phone
     BING_FALLBACK_URL: 'https://img.nanxi.tech/file/1755239756606_o8AiA01CiKLiAPierbIAquAD2pgf3l9OABJEcB_tplv-dy-aweme-images_q75.webp', // 备用壁纸API
     HITOKOTO_API: 'https://v1.hitokoto.cn/', // hitokoto一言API
-    FRIEND_LINK_API: 'https://api1.nanxi.tech' // 友链推送API地址
+    SITE_START: '2025-08-15T12:00:00' // 建站时间，页脚计时用
 };
+const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.SITE_CONFIG || {});
 
 // 清理旧的服务工作者（仅在安全上下文或 localhost 才执行，避免 file:// 导致的 SecurityError）
 (function unregisterServiceWorkersSafely() {
@@ -35,15 +38,6 @@ const CONFIG = {
         console.warn('[main.js] 访问 navigator.serviceWorker 时发生异常：', e);
     }
 })();
-
-// 性能优化：使用防抖函数
-function debounce(func, delay = 300) {
-    let timer;
-    return function(...args) {
-        clearTimeout(timer);
-        timer = setTimeout(() => func.apply(this, args), delay);
-    };
-}
 
 // 设置初始渐变背景
 function setInitialBackground() {
@@ -181,14 +175,9 @@ function fallbackHitokoto() {
 // 包含：自动设置年份、返回按钮处理、表单处理、导航高亮等
 
 document.addEventListener('DOMContentLoaded', function() {
-    // 并行加载资源
-    Promise.all([
-        new Promise(resolve => {
-            getBingWallpaper();
-            resolve();
-        }),
-        getHitokoto()
-    ]).catch(err => console.error('资源加载错误:', err));
+    // 首屏两件事互不依赖，直接并发发起（各自内部已处理异常）
+    getBingWallpaper();
+    getHitokoto();
 
     // 自动设置年份
     var yearSpan = document.getElementById('current-year');
@@ -205,16 +194,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // 设置当前活动的导航项
     setActiveNavItem();
 
+    // 移动端汉堡菜单
+    initMobileNavigation();
+
     // 监听hash变化
     window.addEventListener('hashchange', setActiveNavItem);
 
-
-    
-    // 添加窗口大小变化监听，使用防抖优化性能
-    window.addEventListener('resize', debounce(() => {
-        // 可以在这里添加响应窗口大小变化的逻辑
-    }, 200));
-    
     // 不再定期更新一言，仅在页面刷新时获取新内容
     
     // 等待字体和背景图片都加载好后再移除 loading
@@ -224,51 +209,6 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('global-loading').style.display = 'none';
         }, 500);
     }, 300); // 可根据实际情况调整延迟
-
-    // 友链表单提交处理
-    var form = document.getElementById('friend-link-form');
-    if(form) {
-        form.onsubmit = async function(e) {
-            e.preventDefault();
-            let logo = form.logo.value.trim();
-            const url = form.url.value.trim();
-            // 自动获取favicon，主接口+备用接口
-            function getFaviconUrls(domain) {
-                return [
-                    `https://www.faviconextractor.com/favicon/${domain}`,
-                    `https://api.iowen.cn/favicon/${domain}.png`
-                ];
-            }
-            if (!logo) {
-                try {
-                    const u = new URL(url);
-                    const domain = u.hostname;
-                    // 默认用主接口
-                    logo = getFaviconUrls(domain)[0];
-                } catch {
-                    logo = '';
-                }
-            }
-            const data = {
-                name: form.name.value,
-                url: url,
-                logo: logo,
-                desc: form.desc.value,
-                pushType: form.pushType.value
-            };
-            try {
-                await fetch(CONFIG.FRIEND_LINK_API, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify(data)
-                });
-                document.getElementById('friend-link-result').textContent = '感谢您的提交！我们会尽快审核。';
-                form.reset();
-            } catch {
-                document.getElementById('friend-link-result').textContent = '提交失败，请稍后重试。';
-            }
-        };
-    }
 
     // 自动播放APlayer音乐（需用户首次交互后）
     function tryPlay() {
@@ -301,9 +241,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // 初始化主题
-    const savedTheme = localStorage.getItem('theme');
-    setTheme(savedTheme || detectSystemTheme());
+    // 页脚建站计时（原 index.html 内联脚本，统一收到这里）
+    initSiteTimer();
 
 });
 
@@ -402,16 +341,125 @@ document.addEventListener('click', function (e) {
     }
 });
 
-// 主题切换
-function setTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    // 切换按钮图标
-    const btn = document.getElementById('theme-toggle');
-    if (btn) btn.textContent = theme === 'light' ? '☀️' : '🌙';
+// 移动端导航抽屉（汉堡菜单）
+// 样式在 CSS 的 480px 断点里，桌面端按钮是隐藏的，这里只管交互
+function initMobileNavigation() {
+    var toggle = document.querySelector('.mobile-menu-toggle');
+    var nav = document.getElementById('main-navigation');
+    if (!toggle || !nav) return;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'mobile-overlay';
+    document.body.appendChild(overlay);
+
+    function isOpen() {
+        return nav.classList.contains('mobile-open');
+    }
+
+    function openMenu() {
+        nav.classList.add('mobile-open');
+        toggle.classList.add('active');
+        overlay.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', '关闭菜单');
+        document.body.style.overflow = 'hidden'; // 防止背景跟着滚
+
+        var first = nav.querySelector('.nav-item');
+        if (first) first.focus({ preventScroll: true });
+    }
+
+    function closeMenu() {
+        if (!isOpen()) return;
+
+        nav.classList.remove('mobile-open');
+        toggle.classList.remove('active');
+        overlay.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '打开菜单');
+        document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        isOpen() ? closeMenu() : openMenu();
+    });
+
+    // 遮罩只负责视觉（CSS 里 pointer-events: none），
+    // 关闭动作统一在捕获阶段判断：点在抽屉和按钮之外才关，
+    // 这样遮罩不会挡住抽屉里的导航项点击。
+    document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || toggle.contains(e.target)) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu();
+    }, true);
+
+    // 点导航项后先收起抽屉，锚点照常跳转（不拦截默认行为）
+    nav.addEventListener('click', function (e) {
+        var link = e.target.closest('.nav-item');
+        if (!link) return;
+
+        closeMenu();
+
+        // 兜底：抽屉收起时页面仍处于滚动锁定状态，
+        // 个别移动端浏览器会因此吞掉锚点跳转，这里显式改一次 hash
+        var href = link.getAttribute('href');
+        if (href && href.charAt(0) === '#' && href.length > 1 && href !== window.location.hash) {
+            requestAnimationFrame(function () {
+                window.location.hash = href;
+            });
+        }
+    });
+
+    // ESC 关闭并把焦点还给按钮
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) {
+            closeMenu();
+            toggle.focus({ preventScroll: true });
+        }
+    });
+
+    // Alt + M 开关菜单，键盘操作时不用去点左上角
+    document.addEventListener('keydown', function (e) {
+        if (!e.altKey || (e.key !== 'm' && e.key !== 'M')) return;
+        e.preventDefault();
+        isOpen() ? closeMenu() : openMenu();
+    });
+
+    // 从手机宽度切回桌面时自动收起，避免抽屉卡在屏幕上
+    var mq = window.matchMedia('(max-width: 480px)');
+    if (mq.addEventListener) {
+        mq.addEventListener('change', closeMenu);
+    } else if (mq.addListener) {
+        mq.addListener(closeMenu);
+    }
 }
 
-// 自动检测系统主题
-function detectSystemTheme() {
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+// 页脚"已运行 X天X时X分X秒"
+// 起始时间优先取 HTML 上的 data-start，其次取 CONFIG.SITE_START
+function initSiteTimer() {
+    var el = document.getElementById('site-timer');
+    if (!el) return;
+
+    var start = new Date(el.dataset.start || CONFIG.SITE_START);
+    if (isNaN(start.getTime())) return;
+
+    function tick() {
+        // 页面在后台时不必每秒重排
+        if (document.hidden) return;
+
+        var diff = Math.floor((Date.now() - start.getTime()) / 1000);
+        if (diff < 0) diff = 0;
+
+        var days = Math.floor(diff / 86400);
+        var hours = Math.floor((diff % 86400) / 3600);
+        var minutes = Math.floor((diff % 3600) / 60);
+        el.textContent = '已运行 ' + days + '天' + hours + '时' + minutes + '分' + (diff % 60) + '秒';
+    }
+
+    tick();
+    setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
 }

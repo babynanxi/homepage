@@ -1,0 +1,44 @@
+# Cloudflare Pages 响应头配置（Pages 会自动读取本文件，不会对外暴露）
+# 语法：第一行写 URL 匹配模式，缩进的行写「头名称: 值」
+# 同一路径命中多条规则时，后面的规则覆盖前面的同名头。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+
+# HTML 不缓存，改完立刻生效
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 静态资源长缓存
+# CSS/JS 的引用带 ?v= 版本号，改完记得同步改版本号
+/assets/css/*
+  Cache-Control: public, max-age=604800
+/assets/js/*
+  Cache-Control: public, max-age=604800
+
+# 字体与图片内容稳定，可以放心长缓存
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+  Access-Control-Allow-Origin: *
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+/assets/sounds/*
+  Cache-Control: public, max-age=2592000
+
+# 书源备份／清单由 tools/build-reading.py 生成，重新生成后要能立刻拿到新文件
+# 所以给短缓存；导入是由手机 App 直接下载，带上跨域头省得个别环境挑刺
+/assets/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+
+/manifest.json
+  Cache-Control: public, max-age=86400
+
+# CSP 先以"仅报告"模式下发：只在浏览器控制台提示违规，不拦截任何请求。
+# 观察一两周确认无违规后，把下面的头名改成 Content-Security-Policy 即正式生效。
+/*
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://giscus.app; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://v1.hitokoto.cn https://api.imlazy.ink https://img.nanxi.tech https://api.github.com https://giscus.app; media-src 'self' blob: https:; frame-src https://giscus.app; form-action 'self'; object-src 'none'; base-uri 'self'

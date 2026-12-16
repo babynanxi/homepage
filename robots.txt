@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# 站点内部资料，无需被收录
+Disallow: /docs/
+Disallow: /deploy/
+Disallow: /.git/
+Disallow: /assets/data/
+
+# 站点地图
+Sitemap: https://nanxi.tech/sitemap.xml

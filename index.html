@@ -9,29 +9,20 @@
     <meta name="theme-color" content="#121212">
     <meta name="robots" content="index, follow">
     <title>NanXi</title>
-    
-    <!-- 临时控制台清理脚本，可在调试完成后移除 -->
-    <script>
-        console.clear();
-        fetch = ((originalFetch) => {
-          return (...args) => {
-            const [resource, config] = args;
-            if (resource && typeof resource === 'string' && resource.includes('api')) {
-                const url = new URL(resource, location.origin);
-                url.searchParams.append('_t', Date.now());
-                args[0] = url.toString();
-              }
-            return originalFetch.apply(null, args);
-          };
-        })(fetch);
-    </script>
+    <link rel="canonical" href="https://nanxi.tech/">
     
     <!-- Open Graph / 社交媒体预览 -->
     <meta property="og:title" content="NanXi">
     <meta property="og:description" content="欢迎访问nanxi的个人主页">
-    <meta property="og:image" content="/assets/img/nanxi.png">
+    <meta property="og:image" content="https://nanxi.tech/assets/img/nanxi.png">
     <meta property="og:url" content="https://nanxi.tech">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NanXi">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="NanXi">
+    <meta name="twitter:description" content="欢迎访问nanxi的个人主页">
+    <meta name="twitter:image" content="https://nanxi.tech/assets/img/nanxi.png">
     
     <!-- 图标和元数据 -->
     <link rel="shortcut icon" href="assets/img/favicon.ico">
@@ -39,18 +30,20 @@
     <link rel="manifest" href="/manifest.json">
     
     <!-- 资源预加载和预连接 -->
+    <!-- 一言接口：首屏就要用，直接预载 -->
     <link rel="preload" href="https://v1.hitokoto.cn/" as="fetch" crossorigin>
-    <link rel="preconnect" href="https://v.api.aa1.cn">
-    <link rel="preconnect" href="https://bing.img.run">
-    <link rel="dns-prefetch" href="https://v.api.aa1.cn">
-    <link rel="dns-prefetch" href="https://bing.img.run">
+    <!-- 壁纸接口：首屏面积最大的元素，提前建连 -->
+    <link rel="preconnect" href="https://api.imlazy.ink">
+    <link rel="dns-prefetch" href="https://api.imlazy.ink">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://giscus.app" crossorigin>
+    <link rel="preconnect" href="https://img.nanxi.tech" crossorigin>
+    <link rel="dns-prefetch" href="https://img.nanxi.tech">
     
     <!-- 关键CSS内联（实际项目中可以使用构建工具自动生成） -->
-    <link rel="stylesheet" href="assets/css/style.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216u" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/css/style.css?v=20261216u"></noscript>
       <!-- 异步加载字体图标 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
           integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
@@ -64,27 +57,27 @@
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"></noscript>
     
     
-    <link rel="preload" href="/assets/fonts/zihungaobai.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="/assets/fonts/zihunshuiyun.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="https://img.nanxi.tech/file/1755344862680_zihunshuiyun.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="https://img.nanxi.tech/file/1755344870175_zihungaobai.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" 
-        integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" 
-        crossorigin="anonymous">
-    </script>
+    <!-- 预载本地字体子集（约 182KB/字重）；完整字体仅作兜底，不预载 -->
+    <link rel="preload" href="/assets/fonts/zihun-shuiyun-sub.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/assets/fonts/zihun-gaobai-sub.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
 </head>
 <body>
+<!-- 无障碍性：跳转到主内容 -->
+<a href="#main-content" class="skip-link">跳转到主内容</a>
+
 <div id="global-loading">
   <div class="spinner"></div>
   <div class="loading-text">正在加载...</div>
 </div>
-    <main class="container" role="main">
+    <main class="container" role="main" id="main-content">
         <div class="content">
             <header>
                 <div class="logo">
-                    <img src="assets/img/nanxi.png" alt="Deer Logo" width="120" height="120" loading="eager">
+                    <picture>
+                        <source srcset="assets/img/nanxi-400.png?v=20261216b" type="image/png">
+                        <img src="assets/img/nanxi-400.png?v=20261216b" alt="NanXi Logo" width="120" height="150" loading="eager" fetchpriority="high" decoding="async">
+                    </picture>
                 </div>
                 <p class="subtitle" aria-label="问候语">hi 👋,I'm NanXi</p>   <!-- 𝐇𝐢 👋, 𝐈'𝐦 NANXI -->
             </header>
@@ -94,11 +87,18 @@
                 <p class="hitokoto-from">- [加载中...]</p>
             </div>
             
-            <nav class="navigation" aria-label="主导航">
-                <a href="http://ipv4.nanxi.tech:90/" class="nav-item" rel="noopener" target="_blank">博客</a>
+            <!-- 移动端菜单按钮（桌面端隐藏） -->
+            <button class="mobile-menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="main-navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="navigation" id="main-navigation" aria-label="主导航">
+                <a href="http://ipv4.nanxi.tech:90/" class="nav-item" rel="noopener" target="_blank">博客<span class="sr-only">（在新窗口打开）</span></a>
                 <a href="#navigation" class="nav-item">导航</a>
+                <a href="reading.html" class="nav-item">阅读</a>
                 <a href="#guestbook" class="nav-item">留言</a>
-                <a href="#friends" class="nav-item">友链</a>
                 <a href="#about" class="nav-item">关于</a>
             </nav>
         </div>
@@ -111,7 +111,7 @@
             <h2 class="section-title">关于我</h2>
             <div class="about-content">
                 <div class="about-avatar">
-                    <img src="assets/img/nanxi.png" alt="个人头像" width="200" height="200" loading="lazy">
+                    <img src="assets/img/nanxi-400.png?v=20261216b" alt="个人头像" width="200" height="200" loading="lazy" decoding="async">
                     <div class="social-links about-social">
                         <a href="https://github.com/babynanxi" target="_blank" rel="noopener" aria-label="GitHub主页">
                             <i class="fab fa-github" aria-hidden="true"></i>
@@ -188,55 +188,6 @@
     </section>
     
     
-    <!-- 友链板块 -->
-    <section id="friends" class="section" aria-label="友链">
-      <div class="about-container">
-        <a href="#" class="back-btn" id="back-btn-friends"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>返回</span></a>
-        <h2 class="section-title">友链</h2>
-        <div class="friends-list">
-          <a class="friend-item" href="https://" target="_blank" rel="noopener">
-            <img src="https://www.faviconextractor.com/favicon/linux.do" alt="-" width="48" height="48" class="avatar-round">
-            <div>
-              <div class="friend-name">-</div>
-              <div class="friend-desc">-</div>
-            </div>
-          </a>
-          
-          <!-- 友链模板：复制以下结构添加新友链 -->
-          <a class="friend-item" href="https://linux.do/" target="_blank" rel="noopener">
-            <img src="https://www.faviconextractor.com/favicon/linux.do" alt="站点名称" width="48" height="48" class="avatar-round">
-            <div>
-              <div class="friend-name">LINUX DO</div>
-              <div class="friend-desc">新的理想型社区</div>
-            </div>
-          </a>
-          <!-- 可继续添加更多友链 -->
-
-
-        </div>
-        <!-- 友链提交入口 -->
-        <div class="friend-submit mt-2">
-          <h3>申请友链</h3>
-          <form id="friend-link-form">
-            <input type="text" name="name" placeholder="您的网站名称" required class="mb-05">
-            <input type="url" name="url" placeholder="您的网站链接" required class="mb-05">
-            <input type="url" name="logo" placeholder="Logo图片链接（可选）" class="mb-05">
-            <textarea name="desc" placeholder="网站描述（可选）" rows="2" class="mb-05"></textarea>
-            <div class="mb-05" style="text-align:left; color:#fff;">
-              <label style="margin-right:1.5rem;">
-                <input type="radio" name="pushType" value="telegram" required> Telegram
-              </label>
-              <label>
-                <input type="radio" name="pushType" value="feishu" required> 飞书
-              </label>
-            </div>
-            <button type="submit">提交申请</button>
-          </form>
-          <div id="friend-link-result" class="friend-result"></div>
-        </div>
-        </div>
-    </section>
-    
     <!-- 个人导航板块 -->
     <section id="navigation" class="section" aria-label="个人导航">
         <div class="about-container">
@@ -259,7 +210,7 @@
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/status.106996.xyz" alt="应用2" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/status.106996.xyz.png" alt="应用2" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Uptimerobot</div>
                                 <div class="nav-desc">网站监控</div>
@@ -273,7 +224,7 @@
                             </div>
                         </a>-->
                         <a class="nav-link-item" href="http://ipv4.nanxi.tech:5700/" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/pro.952780.xyz" alt="Pro" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/pro.952780.xyz.png" alt="Pro" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Pro</div>
                                 <div class="nav-desc">京豆登录</div>
@@ -287,7 +238,7 @@
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://img.nanxi.tech/" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/img.106996.xyz" alt="图片服务" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/img.106996.xyz.png" alt="图片服务" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">ImgHub</div>
                                 <div class="nav-desc">图床</div>
@@ -301,7 +252,7 @@
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://ssh.cmliussss.net/" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/ssh.cmliussss.net" alt="WebSSH" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/ssh.cmliussss.net.png" alt="WebSSH" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">WebSSH</div>
                                 <div class="nav-desc">在线SSH终端</div>
@@ -310,26 +261,54 @@
                     </div>
                 </div>
                 
+                <!-- 阅读 -->
+                <div class="nav-category">
+                    <h3><i class="fas fa-book-open" aria-hidden="true"></i> 阅读</h3>
+                    <div class="nav-links">
+                        <a class="nav-link-item" href="reading.html">
+                            <span class="nav-icon emoji-icon">🗂️</span>
+                            <div>
+                                <div class="nav-name">书源库</div>
+                                <div class="nav-desc">本地备份的书源与订阅</div>
+                            </div>
+                        </a>
+                        <a class="nav-link-item" href="yuedu://rsssource/importonline?src=http://yuedu.miaogongzi.net/shuyuan/miaogongziDY.json" title="需要先安装「阅读」App">
+                            <span class="nav-icon emoji-icon">📥</span>
+                            <div>
+                                <div class="nav-name">喵公子订阅</div>
+                                <div class="nav-desc">一键导入订阅源</div>
+                            </div>
+                        </a>
+                        <a class="nav-link-item" href="https://cdn.mgz.la/app/" target="_blank" rel="noopener">
+                            <img src="assets/img/yd.svg" alt="阅读 App" width="32" height="32" class="nav-icon">
+                            <div>
+                                <div class="nav-name">阅读 App</div>
+                                <div class="nav-desc">下载安装包</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
                 <!-- 开发工具 -->
                 <div class="nav-category">
                     <h3><i class="fas fa-code" aria-hidden="true"></i> 开发工具</h3>
                     <div class="nav-links">
                         <a class="nav-link-item" href="https://github.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/github.com" alt="GitHub" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/github.com.png" alt="GitHub" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">GitHub</div>
                                 <div class="nav-desc">代码托管平台</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://stackoverflow.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/stackoverflow.com" alt="Stack Overflow" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/stackoverflow.com.png" alt="Stack Overflow" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Stack Overflow</div>
                                 <div class="nav-desc">程序员问答社区</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://developer.mozilla.org" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/developer.mozilla.org" alt="MDN Web Docs" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/developer.mozilla.org.png" alt="MDN Web Docs" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">MDN Web Docs</div>
                                 <div class="nav-desc">Web开发文档</div>
@@ -343,21 +322,21 @@
                     <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> 学习资源</h3>
                     <div class="nav-links">
                         <a class="nav-link-item" href="https://www.w3schools.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/w3schools.com" alt="W3Schools" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/w3schools.com.png" alt="W3Schools" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">W3Schools</div>
                                 <div class="nav-desc">Web技术教程</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://www.freecodecamp.org" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/freecodecamp.org" alt="freeCodeCamp" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/freecodecamp.org.png" alt="freeCodeCamp" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">freeCodeCamp</div>
                                 <div class="nav-desc">免费编程学习平台</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://www.udemy.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/udemy.com" alt="Udemy" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/udemy.com.png" alt="Udemy" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Udemy</div>
                                 <div class="nav-desc">在线课程平台</div>
@@ -371,21 +350,21 @@
                     <h3><i class="fas fa-tools" aria-hidden="true"></i> 实用工具</h3>
                     <div class="nav-links">
                         <a class="nav-link-item" href="https://www.canva.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/canva.com" alt="Canva" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/canva.com.png" alt="Canva" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Canva</div>
                                 <div class="nav-desc">在线设计工具</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://www.notion.so" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/notion.so" alt="Notion" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/notion.so.png" alt="Notion" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Notion</div>
                                 <div class="nav-desc">笔记和协作工具</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://www.figma.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/figma.com" alt="Figma" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/figma.com.png" alt="Figma" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">Figma</div>
                                 <div class="nav-desc">UI/UX设计工具</div>
@@ -399,21 +378,21 @@
                     <h3><i class="fas fa-gamepad" aria-hidden="true"></i> 娱乐休闲</h3>
                     <div class="nav-links">
                         <a class="nav-link-item" href="https://www.youtube.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/youtube.com" alt="YouTube" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/youtube.com.png" alt="YouTube" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">YouTube</div>
                                 <div class="nav-desc">视频分享平台</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://www.bilibili.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/bilibili.com" alt="哔哩哔哩" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/bilibili.com.png" alt="哔哩哔哩" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">哔哩哔哩</div>
                                 <div class="nav-desc">视频弹幕网站</div>
                             </div>
                         </a>
                         <a class="nav-link-item" href="https://music.163.com" target="_blank" rel="noopener">
-                            <img src="https://www.faviconextractor.com/favicon/music.163.com" alt="网易云音乐" width="32" height="32" class="nav-icon">
+                            <img src="assets/img/favicons/music.163.com.png" alt="网易云音乐" width="32" height="32" class="nav-icon" loading="lazy" decoding="async">
                             <div>
                                 <div class="nav-name">网易云音乐</div>
                                 <div class="nav-desc">音乐播放平台</div>
@@ -438,17 +417,17 @@
     </footer>
 
     <!-- 主脚本延迟加载 -->
-    <script src="assets/js/main.js" defer></script> 
+    <script src="assets/js/main.js?v=20261216f" defer></script> 
 
     
     <!-- 结构化数据 -->
     <script type="application/ld+json">
     {
-      "@context": "https://nanxi.tech",
+      "@context": "https://schema.org",
       "@type": "Person",
       "name": "NanXi",
       "url": "https://nanxi.tech",
-      "image": "/assets/img/logo.png",
+      "image": "https://nanxi.tech/assets/img/nanxi.png",
       "sameAs": [
         "https://github.com/babynanxi"
       ],
@@ -458,7 +437,7 @@
     </script>
 
     <!-- 网易云歌单播放器（APlayer + MetingJS）
-         lrc-type="0" 表示关闭歌词显示，autoplay="true" 表示自动播放 -->
+         lrc-type="0" 表示关闭歌词显示；preload 改成 metadata，避免首屏就预载整首音频 -->
     <meting-js
         server="netease"
         type="playlist"
@@ -468,36 +447,17 @@
         order="random"
         theme="#4a89dc"
         loop="all"
-        preload="auto"
+        preload="metadata"
         volume="0.7"
         lrc-type="0">
     </meting-js>
-    <!-- APlayer CSS（音乐播放器样式） -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
-    <!-- APlayer JS（音乐播放器功能） -->
-    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+    <!-- APlayer 样式：非阻塞加载，避免拖慢首屏 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css"></noscript>
+    <!-- APlayer / MetingJS 用 defer，不再阻塞首屏渲染；两者顺序不能颠倒 -->
+    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js" defer></script>
     <!-- MetingJS（支持网易云等歌单，需在APlayer后引入） -->
-    <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js" defer></script>
 
-<script>
-  // 建站时间：2025/8/15 12:00
-  (function () {
-    const start = new Date('2025-08-15T12:00:00');
-    function updateTimer() {
-      const now = new Date();
-      let diff = Math.floor((now - start) / 1000);
-      if (diff < 0) diff = 0;
-      const days = Math.floor(diff / 86400);
-      const hours = Math.floor((diff % 86400) / 3600);
-      const minutes = Math.floor((diff % 3600) / 60);
-      const seconds = diff % 60;
-      document.getElementById('site-timer').textContent =
-        `已运行 ${days}天${hours}时${minutes}分${seconds}秒`;
-    }
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  })();
-</script>
-     
 </body>
 </html>
